@@ -1,5 +1,62 @@
 export const projectsData = [
   {
+    id: "mavro-design",
+    title: "Mavro Design",
+    shortDesc:
+      "A premium, high-end design agency portfolio showcasing minimalist aesthetics.",
+    category: "Web Design",
+    year: "2024",
+    role: "Lead Designer & Developer",
+    timeline: "6 Weeks",
+    tags: ["Next.js", "Tailwind", "Framer Motion", "Vercel"],
+    mainImage: "/projects/website/w1.png",
+    gallery: [
+      "/projects/website/w1.png",
+      "/projects/website/w2.png",
+    ],
+    challenge:
+      "Designing a portfolio for a design agency that needed to feel effortlessly premium while showcasing complex creative work. The site had to load fast, animate smoothly, and leave a lasting visual impression.",
+    solution:
+      "Built a fully responsive, dark-themed portfolio using Next.js and Framer Motion for buttery-smooth page transitions. Implemented a modular component system with Tailwind CSS, ensuring pixel-perfect consistency across every breakpoint.",
+    results: [
+      { value: 95, suffix: "%", label: "Performance Score" },
+      { value: 3, suffix: "s", label: "Avg. Load Time" },
+      { value: 40, suffix: "%", label: "More Engagement" },
+    ],
+    featured: true,
+    demoUrl: "https://mavrodesign1.vercel.app",
+    githubUrl: "",
+  },
+  {
+    id: "sawaeed-farm",
+    title: "Sawaeed Farm",
+    shortDesc:
+      "A modern agricultural platform built for efficiency and high performance.",
+    category: "Fullstack",
+    year: "2024",
+    role: "Fullstack Developer",
+    timeline: "10 Weeks",
+    tags: ["React", "Laravel", "MySQL", "Tailwind"],
+    mainImage: "/projects/farmwebsite/fr1.png",
+    gallery: [
+      "/projects/farmwebsite/fr1.png",
+      "/projects/farmwebsite/fr2.png",
+      "/projects/farmwebsite/fr3.png",
+    ],
+    challenge:
+      "Building a comprehensive agricultural management platform that could handle complex inventory tracking, order management, and real-time farm analytics while remaining intuitive for non-technical farm operators.",
+    solution:
+      "Developed a full-stack solution with a Laravel backend for robust data management and a React frontend for a responsive, modern user experience. Implemented role-based access control, automated reporting, and an optimized dashboard for real-time farm insights.",
+    results: [
+      { value: 50, suffix: "%", label: "More Efficient" },
+      { value: 98, suffix: "%", label: "Uptime" },
+      { value: 200, suffix: "+", label: "Daily Users" },
+    ],
+    featured: false,
+    demoUrl: "https://sawaeed-farm.vercel.app",
+    githubUrl: "",
+  },
+  {
     id: "ecommerce-suite",
     title: "E-Commerce Suite",
     shortDesc:
@@ -30,7 +87,9 @@ export const projectsData = [
       { value: 60, suffix: "%", label: "Less Abandonment" },
       { value: 2, suffix: "s", label: "Avg. Load Time" },
     ],
-    featured: true,
+    featured: false,
+    demoUrl: "",
+    githubUrl: "",
   },
   {
     id: "freelancer-portal",
@@ -59,6 +118,8 @@ export const projectsData = [
       { value: 3, suffix: "x", label: "Productivity Gain" },
     ],
     featured: false,
+    demoUrl: "",
+    githubUrl: "",
   },
   {
     id: "mobile-app",
@@ -84,6 +145,8 @@ export const projectsData = [
       { value: 4, suffix: "x", label: "Daily Opens" },
     ],
     featured: false,
+    demoUrl: "",
+    githubUrl: "",
   },
   {
     id: "nfc-system",
@@ -110,5 +173,7 @@ export const projectsData = [
       { value: 500, suffix: "+", label: "Daily Check-ins" },
     ],
     featured: false,
+    demoUrl: "",
+    githubUrl: "",
   },
 ];

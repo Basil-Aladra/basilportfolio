@@ -148,7 +148,7 @@ export function CustomCursor() {
           opacity: visible ? 1 : 0,
           width: isProject ? 80 : isLink ? 48 : 32,
           height: isProject ? 80 : isLink ? 48 : 32,
-          backgroundColor: isProject ? "#A3FF12" : "transparent",
+          backgroundColor: isProject ? "#A3FF12" : "rgba(163, 255, 18, 0)",
         }}
         transition={{
           width: { type: "spring", stiffness: 300, damping: 20 },

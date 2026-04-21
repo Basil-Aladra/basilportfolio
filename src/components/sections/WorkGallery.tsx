@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Eye } from "lucide-react";
 import { projectsData } from "@/lib/projectsData";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -65,94 +65,120 @@ function ProjectCard({
       transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
       className={isLarge ? "md:col-span-2" : "md:col-span-1"}
     >
-      <Link href={`/projects/${project.id}`} className="block">
-        <motion.div
-          ref={cardRef}
-          style={{
-            rotateX: springRotateX,
-            rotateY: springRotateY,
-            transformPerspective: 1000,
-          }}
-          onMouseEnter={() => setHovered(true)}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="relative group rounded-2xl overflow-hidden border border-white/[0.04] bg-[#0A0A0A] will-change-transform"
-          data-cursor="project"
+      <motion.div
+        ref={cardRef}
+        style={{
+          rotateX: springRotateX,
+          rotateY: springRotateY,
+          transformPerspective: 1000,
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative group rounded-2xl overflow-hidden border border-white/[0.04] bg-[#0A0A0A] will-change-transform"
+        data-cursor="project"
+      >
+        {/* Background number */}
+        <span
+          className="absolute top-4 left-6 text-[7rem] md:text-[10rem] font-black text-transparent select-none pointer-events-none z-0 leading-none"
+          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.04)" }}
         >
-          {/* Background number */}
-          <span
-            className="absolute top-4 left-6 text-[7rem] md:text-[10rem] font-black text-transparent select-none pointer-events-none z-0 leading-none"
-            style={{ WebkitTextStroke: "1px rgba(255,255,255,0.04)" }}
+          {num}
+        </span>
+
+        {/* Border glow on hover */}
+        <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-[#A3FF12]/0 via-transparent to-[#A3FF12]/0 group-hover:from-[#A3FF12]/15 group-hover:to-[#A3FF12]/5 transition-all duration-700 pointer-events-none z-30" />
+
+        {/* Image */}
+        <div className={`relative overflow-hidden ${isLarge ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
+          <motion.div
+            style={{ x: springImgX, y: springImgY, scale: 1.08 }}
+            className="absolute inset-0"
           >
-            {num}
-          </span>
+            <Image
+              src={project.mainImage}
+              alt={project.title}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
+              sizes={isLarge ? "100vw" : "50vw"}
+            />
+          </motion.div>
 
-          {/* Border glow on hover */}
-          <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-[#A3FF12]/0 via-transparent to-[#A3FF12]/0 group-hover:from-[#A3FF12]/15 group-hover:to-[#A3FF12]/5 transition-all duration-700 pointer-events-none z-30" />
+          {/* Dark gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-black/30 to-transparent z-10" />
 
-          {/* Image */}
-          <div className={`relative overflow-hidden ${isLarge ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
+          {/* Hover overlay with dual buttons */}
+          <div className="absolute inset-0 z-20 bg-black/0 group-hover:bg-black/40 transition-colors duration-500 flex items-center justify-center">
             <motion.div
-              style={{ x: springImgX, y: springImgY, scale: 1.08 }}
-              className="absolute inset-0"
+              initial={false}
+              animate={{ scale: hovered ? 1 : 0.5, opacity: hovered ? 1 : 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="flex items-center gap-3"
             >
-              <Image
-                src={project.mainImage}
-                alt={project.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                sizes={isLarge ? "100vw" : "50vw"}
-              />
-            </motion.div>
-
-            {/* Dark gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-black/30 to-transparent z-10" />
-
-            {/* Hover overlay with "View Details" */}
-            <div className="absolute inset-0 z-20 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-center justify-center">
-              <motion.div
-                initial={false}
-                animate={{ scale: hovered ? 1 : 0.5, opacity: hovered ? 1 : 0 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="w-20 h-20 rounded-full bg-[#A3FF12] flex items-center justify-center shadow-[0_0_40px_rgba(163,255,18,0.4)]"
+              {/* Case Study Button */}
+              <Link
+                href={`/projects/${project.id}`}
+                className="flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.08] backdrop-blur-xl border border-white/[0.12] text-white text-sm font-semibold tracking-wide hover:bg-white/[0.15] transition-all duration-300"
               >
-                <ArrowUpRight size={28} strokeWidth={2.5} className="text-black" />
-              </motion.div>
-            </div>
-          </div>
+                <Eye size={16} strokeWidth={2} />
+                Case Study
+              </Link>
 
-          {/* Content */}
-          <div className="relative z-20 p-6 md:p-8 -mt-8">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-[10px] font-bold text-[#A3FF12] uppercase tracking-[0.2em]">
-                {project.category}
-              </span>
-              <span className="w-6 h-px bg-[#A3FF12]/30" />
-              <span className="text-[10px] font-mono text-white/20">{project.year}</span>
-            </div>
-
-            <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-3 group-hover:text-[#A3FF12] transition-colors duration-500">
-              {project.title}
-            </h3>
-
-            <p className="text-sm text-white/40 leading-relaxed max-w-lg mb-5 line-clamp-2">
-              {project.shortDesc}
-            </p>
-
-            {/* Tech tags */}
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] backdrop-blur-md text-[11px] font-medium text-white/50"
+              {/* Live Preview Button */}
+              {project.demoUrl ? (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#A3FF12]/10 backdrop-blur-xl border border-[#A3FF12]/30 text-[#A3FF12] text-sm font-bold tracking-wide hover:bg-[#A3FF12]/20 shadow-[0_0_20px_rgba(163,255,18,0.15)] hover:shadow-[0_0_30px_rgba(163,255,18,0.3)] transition-all duration-300"
                 >
-                  {tag}
-                </span>
-              ))}
-            </div>
+                  Live Preview
+                  <ArrowUpRight size={16} strokeWidth={2.5} />
+                </a>
+              ) : (
+                <Link
+                  href={`/projects/${project.id}`}
+                  className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#A3FF12] text-black text-sm font-bold tracking-wide hover:shadow-[0_0_30px_rgba(163,255,18,0.4)] transition-all duration-300"
+                >
+                  View Details
+                  <ArrowUpRight size={16} strokeWidth={2.5} />
+                </Link>
+              )}
+            </motion.div>
           </div>
-        </motion.div>
-      </Link>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-20 p-6 md:p-8 -mt-8">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="text-[10px] font-bold text-[#A3FF12] uppercase tracking-[0.2em]">
+              {project.category}
+            </span>
+            <span className="w-6 h-px bg-[#A3FF12]/30" />
+            <span className="text-[10px] font-mono text-white/20">{project.year}</span>
+          </div>
+
+          <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-3 group-hover:text-[#A3FF12] transition-colors duration-500">
+            {project.title}
+          </h3>
+
+          <p className="text-sm text-white/40 leading-relaxed max-w-lg mb-5 line-clamp-2">
+            {project.shortDesc}
+          </p>
+
+          {/* Tech tags */}
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] backdrop-blur-md text-[11px] font-medium text-white/50"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }

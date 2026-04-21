@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { StatCounter } from "@/components/ui/StatCounter";
 
@@ -22,6 +22,8 @@ interface ProjectData {
   solution: string;
   results: { value: number; suffix: string; label: string }[];
   gallery: string[];
+  demoUrl?: string;
+  githubUrl?: string;
 }
 
 export function ProjectCaseStudy({
@@ -227,13 +229,35 @@ export function ProjectCaseStudy({
                   </li>
                 </ul>
 
-                <a
-                  href="#"
-                  className="mt-8 group flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-[#A3FF12] text-black text-sm font-bold uppercase tracking-widest hover:shadow-[0_0_30px_rgba(163,255,18,0.3)] transition-shadow"
-                >
-                  Live Preview
-                  <ArrowUpRight size={16} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                {/* ── Launch Live Project CTA ── */}
+                {project.demoUrl ? (
+                  <MagneticButton
+                    onClick={() => window.open(project.demoUrl, '_blank', 'noopener,noreferrer')}
+                    className="mt-8 group flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl bg-[#A3FF12] text-black text-sm font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(163,255,18,0.2)] hover:shadow-[0_0_40px_rgba(163,255,18,0.4)] transition-shadow duration-500"
+                  >
+                    Launch Live Project
+                    <ArrowUpRight size={16} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </MagneticButton>
+                ) : (
+                  <div
+                    className="mt-8 flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-white/30 text-sm font-bold uppercase tracking-widest cursor-not-allowed"
+                  >
+                    Coming Soon
+                  </div>
+                )}
+
+                {/* ── View Source Code ── */}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 group flex items-center justify-center gap-2.5 w-full py-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-white/50 hover:text-white hover:border-white/[0.15] text-sm font-semibold tracking-wide transition-all duration-300"
+                  >
+                    <Code size={16} strokeWidth={2} />
+                    View Source Code
+                  </a>
+                )}
               </motion.div>
             </div>
           </div>

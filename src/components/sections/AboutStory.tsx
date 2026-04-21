@@ -149,7 +149,7 @@ function SyncedBadge({
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{
-          duration: 3 + Math.random() * 2,
+          duration: 3 + (label.length % 3),
           repeat: Infinity,
           ease: "easeInOut",
         }}
