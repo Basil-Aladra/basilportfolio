@@ -10,7 +10,7 @@ import { MagneticButton } from "../ui/MagneticButton";
 const navLinks = [
   { name: "About", href: "/#about" },
   { name: "Work", href: "/#projects" },
-  { name: "Synergy", href: "/synergy" },
+  { name: "Credentials", href: "/credentials" },
   { name: "Contact", href: "/#contact" },
 ];
 

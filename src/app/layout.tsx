@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingHub } from "@/components/ui/FloatingHub";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { LayoutShell } from "@/components/ui/LayoutShell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,11 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth antialiased`} data-scroll-behavior="smooth">
       <body className="min-h-screen flex flex-col pt-20">
-        <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
-        <FloatingHub />
-        <CustomCursor />
+        <LayoutShell>
+          <Navbar />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+          <FloatingHub />
+          <CustomCursor />
+        </LayoutShell>
       </body>
     </html>
   );
