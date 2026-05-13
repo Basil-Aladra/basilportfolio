@@ -1,5 +1,38 @@
 export const projectsData = [
   {
+    id: "eng4you",
+    title: "Eng4You",
+    shortDesc:
+      "An integrated engineering ecosystem — Landing Page + Multi-user Dashboard — designed for the next generation of engineers.",
+    category: "UI/UX Design",
+    year: "2025",
+    role: "Lead UI/UX Designer",
+    timeline: "8 Weeks",
+    tags: ["Figma", "React", "Tailwind", "Design System", "Data Viz"],
+    mainImage: "/work/HomePage.png",
+    gallery: [
+      "/work/HomePage.png",
+      "/work/HomeDashboard.png",
+      "/work/Dashboard-2.png",
+      "/work/signupselectaccounttype.png",
+      "/work/SignInEmpty.png",
+      "/work/Article.png",
+    ],
+    challenge:
+      "Designing a platform that serves three distinct user roles — Students, Employers, and Academics — with vastly different needs, while maintaining a unified visual identity that feels energetic yet professional.",
+    solution:
+      "Created a comprehensive design system anchored by Vibrant Yellow (#FFD500) and Deep Charcoal, with role-adaptive dashboards, a friction-less onboarding flow, and a modular card system for engineering major categorization.",
+    results: [
+      { value: 92, suffix: "%", label: "User Satisfaction" },
+      { value: 3, suffix: "x", label: "Faster Onboarding" },
+      { value: 45, suffix: "%", label: "More Engagement" },
+    ],
+    featured: true,
+    demoUrl: "",
+    githubUrl: "",
+    customCaseStudy: true,
+  },
+  {
     id: "mavro-design",
     title: "Mavro Design",
     shortDesc:
