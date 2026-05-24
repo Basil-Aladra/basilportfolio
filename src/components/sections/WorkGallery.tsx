@@ -93,7 +93,7 @@ function ProjectCard({
         <div className={`relative overflow-hidden ${isLarge ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
           <motion.div
             style={{ x: springImgX, y: springImgY, scale: 1.08 }}
-            className="absolute inset-0"
+            className="absolute inset-0 will-change-transform"
           >
             <Image
               src={project.mainImage}
@@ -101,6 +101,7 @@ function ProjectCard({
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"
               sizes={isLarge ? "100vw" : "50vw"}
+              quality={75}
             />
           </motion.div>
 

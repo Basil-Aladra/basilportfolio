@@ -76,7 +76,11 @@ export function CustomCursor() {
     };
 
     addListeners();
-    const observer = new MutationObserver(() => addListeners());
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    const observer = new MutationObserver(() => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(addListeners, 300);
+    });
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {

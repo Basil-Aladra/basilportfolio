@@ -1,33 +1,28 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Palette, Type, Layout, Users, BarChart3, ArrowRight, X } from "lucide-react";
 
-const NOISE_SVG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
-
 /* ═══ Floating Frame Mockup ═══ */
 function FramedScreen({ image, alt, aspect = "aspect-[16/10]", className = "", children, onImageClick }: {
   image: string; alt: string; aspect?: string; className?: string; children?: React.ReactNode; onImageClick?: (img: string, alt: string) => void;
 }) {
-  const [hovered, setHovered] = useState(false);
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={`group relative rounded-2xl overflow-hidden bg-[#0A0A0A] border border-white/[0.06] shadow-[0_20px_80px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_100px_rgba(0,0,0,0.7)] transition-shadow duration-600 cursor-zoom-in ${className}`}
       onClick={() => onImageClick?.(image, alt)}
     >
       {/* Hover glow */}
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-[#FFD500]/0 to-[#FFD500]/0 group-hover:from-[#FFD500]/10 group-hover:to-transparent transition-all duration-700 pointer-events-none z-30" />
       <div className={`relative ${aspect} overflow-hidden`}>
-        <Image src={image} alt={alt} fill className={`object-cover transition-transform duration-700 ${hovered ? "scale-105" : "scale-100"}`} sizes="(max-width:768px) 100vw, 60vw" />
+        <Image src={image} alt={alt} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width:768px) 100vw, 60vw" quality={75} loading="lazy" />
       </div>
       {/* Tooltip children */}
       {children}
@@ -81,20 +76,10 @@ export default function Eng4YouCaseStudy() {
 
   return (
     <div className="relative min-h-screen bg-[#050505]">
-      {/* Grain overlay */}
-      <div className="fixed inset-0 pointer-events-none z-[50] mix-blend-overlay opacity-[0.025]">
-        <div className="absolute inset-0" style={{ backgroundImage: NOISE_SVG, backgroundSize: "200px" }} />
-      </div>
-
-      {/* Ambient */}
-      <div className="fixed inset-0 pointer-events-none z-[1]">
-        <div className="absolute -top-[10%] -right-[10%] w-[60vw] h-[50vh] bg-[radial-gradient(ellipse_at_center,rgba(255,213,0,0.04)_0%,transparent_65%)] blur-[120px]" />
-      </div>
-
       {/* ═══ HERO ═══ */}
       <div ref={heroRef} className="relative h-[90vh] flex items-end overflow-hidden">
-        <motion.div className="absolute inset-0 z-0" style={{ scale: heroScale }}>
-          <Image src="/work/HomePage.png" alt="Eng4You" fill className="object-cover object-top" priority />
+        <motion.div className="absolute inset-0 z-0" style={{ scale: heroScale, willChange: "transform" }}>
+          <Image src="/work/HomePage.jpg" alt="Eng4You" fill className="object-cover object-top" priority quality={70} sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-[#050505]/20" />
         </motion.div>
 
@@ -181,7 +166,7 @@ export default function Eng4YouCaseStudy() {
 
         <div className="space-y-6">
           {/* ── Row 1: Dashboard (Centerpiece) ── */}
-          <FramedScreen image="/work/HomeDashboard.png" alt="Main Dashboard" aspect="aspect-[21/10]" onImageClick={openLightbox}>
+          <FramedScreen image="/work/HomeDashboard.jpg" alt="Main Dashboard" aspect="aspect-[21/10]" onImageClick={openLightbox}>
             <Tooltip label="Simplified Gauge Charts" top="20%" left="8%" />
             <Tooltip label="Clean Data Hierarchy" top="35%" left="60%" />
             <Tooltip label="Role-Adaptive Widgets" top="10%" left="82%" />
@@ -194,18 +179,18 @@ export default function Eng4YouCaseStudy() {
           </motion.div>
 
           {/* ── Row 2: Secondary Dashboard ── */}
-          <FramedScreen image="/work/Dashboard-2.png" alt="Dashboard Analytics" aspect="aspect-[16/10]" onImageClick={openLightbox}>
+          <FramedScreen image="/work/Dashboard-2.jpg" alt="Dashboard Analytics" aspect="aspect-[16/10]" onImageClick={openLightbox}>
             <Tooltip label="Detailed Analytics View" top="15%" left="10%" />
             <Tooltip label="Data Export Controls" top="8%" left="75%" />
           </FramedScreen>
 
           {/* ── Row 3: User Flow (side-by-side) ── */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FramedScreen image="/work/signupselectaccounttype.png" alt="Role Selection" onImageClick={openLightbox}>
+            <FramedScreen image="/work/signupselectaccounttype.jpg" alt="Role Selection" onImageClick={openLightbox}>
               <Tooltip label="Role-Based Journey" top="20%" left="12%" />
               <Tooltip label="Visual Role Cards" top="50%" left="55%" />
             </FramedScreen>
-            <FramedScreen image="/work/SignInEmpty.png" alt="Login UI" onImageClick={openLightbox}>
+            <FramedScreen image="/work/SignInEmpty.jpg" alt="Login UI" onImageClick={openLightbox}>
               <Tooltip label="Minimalist Auth" top="15%" left="15%" />
               <Tooltip label="Trust Indicators" top="60%" left="50%" />
             </FramedScreen>
@@ -217,7 +202,7 @@ export default function Eng4YouCaseStudy() {
           </motion.div>
 
           {/* ── Row 4: Content & Articles ── */}
-          <FramedScreen image="/work/Article.png" alt="Blog & Articles" aspect="aspect-[21/10]" onImageClick={openLightbox}>
+          <FramedScreen image="/work/Article.jpg" alt="Blog & Articles" aspect="aspect-[21/10]" onImageClick={openLightbox}>
             <Tooltip label="Editorial Card System" top="15%" left="8%" />
             <Tooltip label="Category Filtering" top="8%" left="65%" />
             <Tooltip label="Reading Time UX" top="45%" left="30%" />
